@@ -28,13 +28,14 @@ screen = pygame.display.set_mode(size) #makes the screen
 objgr = pygame.image.load("grnd.png").convert() #loading an image
 #                                                added convert so
 #                                                it blits better
-objgrRect = objgr.get_rect() #turning the loaded image into a rect
+objsp = pygame.image.load("spike.png").convert()
+objgrRect = objgr.get_rect() #getting the loaded imagse rect
 #Player
 objpl = pygame.image.load("player.png")
 objplRect = objpl.get_rect()
 
 #vars
-#dt = 0 # dt = delta time, a var that will be used for framerate
+
 running = True #making the game loop a var here gives more freedom to change later on
 clock = pygame.time.Clock() #for framerate
 player_pos = pygame.Vector2(screen.get_width() / 2, screen.get_height() / 2)
@@ -42,30 +43,49 @@ player_pos = pygame.Vector2(screen.get_width() / 2, screen.get_height() / 2)
 #level setup, that can also be a dif file
 #also, blits is a method, but I can't figure it out right now,
 # so I'm doing it the clunky way
-test = pygame.draw.rect(screen, "black", objgrRect)
+
 def level1(screen):
     #list of positions for bits of ground
     #   the width can fit 25 grounds, and the height 14, hence the
     #   division
-    lst = [(width*1/25, height*1/14),(width*2/25, height*2/14), (width*3/25, height*3/14),
-           (width*4/25, height*4/14)]
-    for item in lst:
-        screen.blit(objgr, item)
-
-def move(dt):
+    x = 0
+    ls05 = ["x", "x", "x", "n", "", "n", "", "", "", "", "x", "x", "x", "n", "", "", "", "", "", "x", "x", "x", "x", "x", "x"]
+    dict_pos = {}
+    for val in range(len(ls05)):
+        if ls05[val] == "x":
+            screen.blit(objgr, ((width*(val)/25)-25*x, height*(x/14)))
+            dict_pos.update({(width*(val)/25)-25*x: height*(x/14)})
+        elif ls05[val] == "s":
+            screen.blit(objsp, (width*(val)/25, height*(x/14)))
+        elif ls05[val] == "":
+            pass
+        else:
+            x+=1
+    #print(dict_pos)
+    """return ground_pos"""
+    return dict_pos      
+            
+#width*(1/(ls05.index(item)+1))
+def move(dt, dict_pos):
     keys = pygame.key.get_pressed()
-    grav = objplRect.colliderect(test)
     if keys[pygame.K_w]:
         player_pos.y -= 300 * dt
-    if grav == False:
+    if not keys[pygame.K_s]:
         player_pos.y += 300 * dt
+#     for value, key in dict_pos.items():
+#         #need a for loop to compare player_pos and vals in dict_pos
+#         if player_pos.y >= value-5 and player_pos.y <= value-1 and player_pos.x >= key-5 and player_pos.x >= key-1:
+#             player_pos.y += 300 * dt
+#             print("yesss")
+#         else:
+#             pass
     if keys[pygame.K_a]:
         player_pos.x -= 300 * dt
     if keys[pygame.K_d]:
         player_pos.x += 300 * dt
 
 def main():
-    dt = 0
+    dt = 0 # dt = delta time, a var that will be used for framerate
     while running: #game loop
         for event in pygame.event.get(): 
             if event.type == pygame.QUIT:
@@ -74,9 +94,9 @@ def main():
         screen.fill("black") #makes the screen black
         #blit = block image transfer
         screen.blit(objpl, player_pos) #blits the image onto the screen
-        level1(screen)
-        
-        move(dt)     
+        dict_pos = level1(screen)
+        print(dict_pos)
+        move(dt, dict_pos)     
         
         pygame.display.flip() #updates the whole screen, I think the first tutorial I watched was wrong.
         
