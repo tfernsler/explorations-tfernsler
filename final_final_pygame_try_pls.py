@@ -1,10 +1,9 @@
-""" Going back to pygame after a foray into the graphics module,
-pls work"""
+""" Going back to pygame after a foray into the graphics module"""
 # references:
 #     https://www.youtube.com/watch?v=8OMghdHP-zs - this is the
 #       one that gave bad info and was not helpful
 #     https://www.pygame.org/docs/tut/PygameIntro.html
-"""goals: blit work, move an object with the arrow keys smoothly, gravity,
+"""goals: blit working, move an object with the wasd keys smoothly, gravity,
 collision, win screen
 goal 1, blit work: success
 1.1 try looking at the guide I found on pygame website
@@ -25,61 +24,56 @@ screen = pygame.display.set_mode(size) #makes the screen
 
 #objects can be put in a dif file, probably will do that later
 #Ground
-objgr = pygame.image.load("grnd.png").convert() #loading an image
+objgr = pygame.image.load("grnd.png").convert() #loading an image,
 #                                                added convert so
 #                                                it blits better
 objsp = pygame.image.load("spike.png").convert()
-objgrRect = objgr.get_rect() #getting the loaded imagse rect
+objyay = pygame.image.load("goal.png")
 #Player
 objpl = pygame.image.load("player.png")
-objplRect = objpl.get_rect()
 
 #vars
-
 running = True #making the game loop a var here gives more freedom to change later on
 clock = pygame.time.Clock() #for framerate
+#player position variable, vector2 means that it is a 2 dimensional vector, to
+# which mathmatical operations can be done, for example, moving the player by changing
+# the x or y values of the vector
 player_pos = pygame.Vector2(screen.get_width() / 2, screen.get_height() / 2)
 
-#level setup, that can also be a dif file
-#also, blits is a method, but I can't figure it out right now,
-# so I'm doing it the clunky way
-
+#level setup, the level map is a different file, if I get to the point of
+# multiple levels, then this setup will need to change a little
 def level1(screen):
-    #list of positions for bits of ground
+    #lv01 is a list of positions for bits of ground
     #   the width can fit 25 grounds, and the height 14, hence the
     #   division
-#     x = 0
-#     ls05 = ["x", "x", "x", "n", "", "n", "", "", "", "", "x", "x", "x", "n", "", "", "", "", "", "x", "x", "x", "x", "x", "x"]
-#     dict_pos = {}
-#     for val in range(len(ls05)):
-#         if ls05[val] == "x":
-#             screen.blit(objgr, ((width*(val)/25)-25*x, height*(x/14)))
-#             dict_pos.update({(width*(val)/25)-25*x: height*(x/14)})
-#         elif ls05[val] == "s":
-#             screen.blit(objsp, (width*(val)/25, height*(x/14)))
-#         elif ls05[val] == "":
-#             pass
-#         else:
-#             x+=1
-#     #print(dict_pos)
-#     """return ground_pos"""
-#     return dict_pos
-    pass
+    lv01 = level_map.lv01
+    x = 0
+    #lv01 is a list of lists, so each item is the list of what should be
+    # printed for the corresponding horizontal row
+    for item in lv01:
+        # I said range(len(item)) rather than range(25), which is the length
+        # of the list, in case I decide to change it later.
+        for val in range(len(item)):
+            if item[val] == "x":
+                screen.blit(objgr, ((width*(val)/25), height*(x/14)))
+            elif item[val] == "s":
+                screen.blit(objsp, (width*(val)/25, height*(x/14)+25))
+            elif item[val] == "g":
+                screen.blit(objyay, (width*(val)/25, height*(x/14)))
+            elif item[val] == " ":
+                pass
+        x += 1
             
-#width*(1/(ls05.index(item)+1))
+
 def move(dt):
     keys = pygame.key.get_pressed()
     if keys[pygame.K_w]:
         player_pos.y -= 300 * dt
+    #this is the gravity variable, I need to replace the condition
+    # so that gravity is on when the player is not on the ground,
+    # but I have yet to figure out collision.
     if not keys[pygame.K_s]:
         player_pos.y += 300 * dt
-#     for value, key in dict_pos.items():
-#         #need a for loop to compare player_pos and vals in dict_pos
-#         if player_pos.y >= value-5 and player_pos.y <= value-1 and player_pos.x >= key-5 and player_pos.x >= key-1:
-#             player_pos.y += 300 * dt
-#             print("yesss")
-#         else:
-#             pass
     if keys[pygame.K_a]:
         player_pos.x -= 300 * dt
     if keys[pygame.K_d]:
@@ -94,10 +88,10 @@ def main():
         
         screen.fill("black") #makes the screen black
         #blit = block image transfer
-        screen.blit(objpl, player_pos) #blits the image onto the screen
-        #dict_pos = level1(screen)
-        #print(dict_pos)
-        level_map.main()
+        screen.blit(objpl, player_pos) #blits the player image onto the screen
+        # sets up the level
+        level1(screen)
+        # lets the player move using wasd
         move(dt)     
         
         pygame.display.flip() #updates the whole screen, I think the first tutorial I watched was wrong.
