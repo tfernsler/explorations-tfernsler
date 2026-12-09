@@ -48,25 +48,26 @@ def level1(screen):
     #list of positions for bits of ground
     #   the width can fit 25 grounds, and the height 14, hence the
     #   division
-    x = 0
-    ls05 = ["x", "x", "x", "n", "", "n", "", "", "", "", "x", "x", "x", "n", "", "", "", "", "", "x", "x", "x", "x", "x", "x"]
-    dict_pos = {}
-    for val in range(len(ls05)):
-        if ls05[val] == "x":
-            screen.blit(objgr, ((width*(val)/25)-25*x, height*(x/14)))
-            dict_pos.update({(width*(val)/25)-25*x: height*(x/14)})
-        elif ls05[val] == "s":
-            screen.blit(objsp, (width*(val)/25, height*(x/14)))
-        elif ls05[val] == "":
-            pass
-        else:
-            x+=1
-    #print(dict_pos)
-    """return ground_pos"""
-    return dict_pos      
+#     x = 0
+#     ls05 = ["x", "x", "x", "n", "", "n", "", "", "", "", "x", "x", "x", "n", "", "", "", "", "", "x", "x", "x", "x", "x", "x"]
+#     dict_pos = {}
+#     for val in range(len(ls05)):
+#         if ls05[val] == "x":
+#             screen.blit(objgr, ((width*(val)/25)-25*x, height*(x/14)))
+#             dict_pos.update({(width*(val)/25)-25*x: height*(x/14)})
+#         elif ls05[val] == "s":
+#             screen.blit(objsp, (width*(val)/25, height*(x/14)))
+#         elif ls05[val] == "":
+#             pass
+#         else:
+#             x+=1
+#     #print(dict_pos)
+#     """return ground_pos"""
+#     return dict_pos
+    pass
             
 #width*(1/(ls05.index(item)+1))
-def move(dt, dict_pos):
+def move(dt):
     keys = pygame.key.get_pressed()
     if keys[pygame.K_w]:
         player_pos.y -= 300 * dt
@@ -94,9 +95,10 @@ def main():
         screen.fill("black") #makes the screen black
         #blit = block image transfer
         screen.blit(objpl, player_pos) #blits the image onto the screen
-        dict_pos = level1(screen)
-        print(dict_pos)
-        move(dt, dict_pos)     
+        #dict_pos = level1(screen)
+        #print(dict_pos)
+        level_map.main()
+        move(dt)     
         
         pygame.display.flip() #updates the whole screen, I think the first tutorial I watched was wrong.
         
