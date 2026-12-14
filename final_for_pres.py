@@ -63,25 +63,25 @@ def lvl_setup(screen):
 def lock():
     #get keys
     keys_ = pygame.key.get_just_pressed()
-#     # display user guess:
-#     inp = "Your Guess: "
-#     if keys_[pygame.K_1]:
-#         inp = "Your Guess: 1"
-#     elif keys_[pygame.K_2]:
-#         inp = "Your Guess: 2"
-#     elif keys_[pygame.K_3]:
-#         inp = "Your Guess: 3"
-#     elif keys_[pygame.K_4]:
-#         inp = "Your Guess: 4"
-#     fnt = pygame.font.Font(None, 64)
-#     base_surf = fnt.render(inp, True, "pink")
-#     screen.blit(base_surf, (width/2, height/5))
     if (height/6)+25 > player_pos.y > (height/6)-25 and (width/2)+25 > player_pos.x > (width/2)-25: #top middle
         #get secret number
         text = "Secret number A?"
         fnt = pygame.font.Font(None, 64)
         base_text_surf = fnt.render(text, True, "pink")
         screen.blit(base_text_surf, (height/2, width/2))
+        #     # display user guess:
+        inp = "Your Guess: "
+        if keys_[pygame.K_1]:
+            inp = "Your Guess: 1"
+        elif keys_[pygame.K_2]:
+            inp = "Your Guess: 2"
+        elif keys_[pygame.K_3]:
+            inp = "Your Guess: 3"
+        elif keys_[pygame.K_4]:
+            inp = "Your Guess: 4"
+        fnt = pygame.font.Font(None, 64)
+        base_surf = fnt.render(inp, True, "pink")
+        screen.blit(base_surf, (width/2+20, height/10))
         #determins if the guess is correct
         if keys_[pygame.K_1]:
             lst_guess.append(1)
@@ -96,6 +96,19 @@ def lock():
         fnt = pygame.font.Font(None, 64)
         base_text_surf = fnt.render(text, True, "pink")
         screen.blit(base_text_surf, (height/2, width/2))
+        # display user guess:
+        inp = "Your Guess: "
+        if keys_[pygame.K_1]:
+            inp = "Your Guess: 1"
+        elif keys_[pygame.K_2]:
+            inp = "Your Guess: 2"
+        elif keys_[pygame.K_3]:
+            inp = "Your Guess: 3"
+        elif keys_[pygame.K_4]:
+            inp = "Your Guess: 4"
+        fnt = pygame.font.Font(None, 64)
+        base_surf = fnt.render(inp, True, "pink")
+        screen.blit(base_surf, (width/2+20, height/10))
         if keys_[pygame.K_2]:
             lst_guess.append(2)
         elif keys_[pygame.K_4] or keys_[pygame.K_3] or keys_[pygame.K_1]:
@@ -109,6 +122,19 @@ def lock():
         fnt = pygame.font.Font(None, 64)
         base_text_surf = fnt.render(text, True, "pink")
         screen.blit(base_text_surf, (height/2, width/2))
+        # display user guess:
+        inp = "Your Guess: "
+        if keys_[pygame.K_1]:
+            inp = "Your Guess: 1"
+        elif keys_[pygame.K_2]:
+            inp = "Your Guess: 2"
+        elif keys_[pygame.K_3]:
+            inp = "Your Guess: 3"
+        elif keys_[pygame.K_4]:
+            inp = "Your Guess: 4"
+        fnt = pygame.font.Font(None, 64)
+        base_surf = fnt.render(inp, True, "pink")
+        screen.blit(base_surf, (width/2+20, height/10))
         if keys_[pygame.K_3]:
             lst_guess.append(3)
         elif keys_[pygame.K_4] or keys_[pygame.K_2] or keys_[pygame.K_1]:
@@ -122,31 +148,32 @@ def lock():
         fnt = pygame.font.Font(None, 64)
         base_text_surf = fnt.render(text, True, "pink")
         screen.blit(base_text_surf, (height/2, width/2))
+        # display user guess:
+        inp = "Your Guess: "
+        if keys_[pygame.K_1]:
+            inp = "Your Guess: 1"
+        elif keys_[pygame.K_2]:
+            inp = "Your Guess: 2"
+        elif keys_[pygame.K_3]:
+            inp = "Your Guess: 3"
+        elif keys_[pygame.K_4]:
+            inp = "Your Guess: 4"
+        fnt = pygame.font.Font(None, 64)
+        base_surf = fnt.render(inp, True, "pink")
+        screen.blit(base_surf, (width/2+20, height/10))
         if keys_[pygame.K_4]:
             lst_guess.append(4)
             #return d_lm
             print(lst_win)
         elif keys_[pygame.K_3] or keys_[pygame.K_2] or keys_[pygame.K_1]:
             lst_win.append(False)
-        #print("lm")
-        #thing for input
     else:
         pass
-    #return a_tm, b_bm, c_rm, d_lm
-def move(dt):
-#     gravity = True
-#     for val in lst:
-#         val_rect = pygame.Rect(val)
-#         if val_rect.collidepoint(player_pos):
-#             print("tru")
-#             #gravity = False
-            
+    
+def move(dt):     
     keys = pygame.key.get_pressed()
     if keys[pygame.K_w]:
         player_pos.y -= 300 * dt
-    #this is the gravity variable, I need to replace the condition
-    # so that gravity is on when the player is not on the ground,
-    # but I have yet to figure out collision.
     if keys[pygame.K_s]:
         player_pos.y += 300 * dt
     if keys[pygame.K_a]:
