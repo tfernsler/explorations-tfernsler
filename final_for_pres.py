@@ -1,4 +1,4 @@
-# - lock picking/puzzle game, need to type in the correct combination of number in order to win
+# - lock picking/puzzle game, need to type in the correct combination of numbers in order to win
 """ Going back to pygame after a foray into the graphics module """
 # references:
 #     https://www.youtube.com/watch?v=8OMghdHP-zs - this is the
@@ -7,11 +7,15 @@
 #     https://www.pygame.org/docs/tut/ChimpLineByLine.html - tutorial on
 #		punching a chimp, 
 """
-goals: blit working, move an object with the wasd keys smoothly, gravity,
-collision, win screen
+goals: blit working, move an object with the wasd keys smoothly,some kind of meaningful
+player interaction, win screen
 goal 1, blit work: success
 1.1 try looking at the guide I found on pygame website
-goal 2, move an object with the arrow keys smoothly: success
+goal 2, move an object with the WASD keys smoothly: success
+goal 3, meaningful player interaction: success, if the player
+    types in the correct numbers, they win!
+goal 4, win screen: success, mostly, I could make it pretty,
+    but it works
 """
 
 import sys, pygame
@@ -44,16 +48,12 @@ tm = (width/2, height/6)
 bm = (width/2, height*5/6)
 rm = (width/8, height/2)
 lm = (width*7/8, height/2)
-#four vars that need to be turned true in  order to win
+#two lists that need to match in order to win
 #secret code = 1234
 lst_win = [1, 2, 3, 4]
 lst_guess = []
-# a_tm = False
-# b_bm = False
-# c_rm = False
-# d_lm = False
+
 #goal: put four objects on the screen, one in each direction - ish,
-# - in move(), change color of each of objects when player touches that area
 def lvl_setup(screen):
     screen.blit(objyay, tm)
     screen.blit(objyay, bm)

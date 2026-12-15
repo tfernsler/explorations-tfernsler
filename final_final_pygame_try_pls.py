@@ -1,18 +1,22 @@
-""" Going back to pygame after a foray into the graphics module"""
+""" Going back to pygame after a foray into the graphics module """
 # references:
 #     https://www.youtube.com/watch?v=8OMghdHP-zs - this is the
 #       one that gave bad info and was not helpful
 #     https://www.pygame.org/docs/tut/PygameIntro.html
-"""goals: blit working, move an object with the wasd keys smoothly, gravity,
+#     https://www.pygame.org/docs/tut/ChimpLineByLine.html - tutorial on
+#		punching a chimp, 
+"""
+goals: blit working, move an object with the wasd keys smoothly, gravity,
 collision, win screen
 goal 1, blit work: success
 1.1 try looking at the guide I found on pygame website
 goal 2, move an object with the arrow keys smoothly: success
 2.1 used the circle moving thing on pygame.org as reference
 goal 3, gravity: success, made it so when a key is not pressed,
-the player moves down.
+the player moves down, need to change the condition for when
+gravity is turned on so that it is when the player is not on the
+ground, but overall, not bad
 goal 4, collions
-4.1
 """
 
 import sys, pygame, level_map
@@ -38,7 +42,7 @@ clock = pygame.time.Clock() #for framerate
 #player position variable, vector2 means that it is a 2 dimensional vector, to
 # which mathmatical operations can be done, for example, moving the player by changing
 # the x or y values of the vector
-player_pos = pygame.Vector2(screen.get_width() / 2, screen.get_height() / 2)
+player_pos = pygame.Vector2(screen.get_width() / 2, screen.get_height() / 3)
 
 #level setup, the level map is a different file, if I get to the point of
 # multiple levels, then this setup will need to change a little
@@ -48,6 +52,8 @@ def level1(screen):
     #   division
     lv01 = level_map.lv01
     x = 0
+    lv01_grnd_pos = []
+    lv01_death_pos = []
     #lv01 is a list of lists, so each item is the list of what should be
     # printed for the corresponding horizontal row
     for item in lv01:
@@ -56,23 +62,35 @@ def level1(screen):
         for val in range(len(item)):
             if item[val] == "x":
                 screen.blit(objgr, ((width*(val)/25), height*(x/14)))
+                re = (width*(val)/25, height*(x/14), (width*(val)/25)+50, height*(x/14)+50)
+                lv01_grnd_pos.append((re))
+                #lv01_grnd_pos.append((width*(val)/25, height*(x/14)))
             elif item[val] == "s":
                 screen.blit(objsp, (width*(val)/25, height*(x/14)+25))
+                lv01_death_pos.append((width*(val)/25, (height*(x/14))+25))
             elif item[val] == "g":
                 screen.blit(objyay, (width*(val)/25, height*(x/14)))
+                yay = (val)/25, height*(x/14)
             elif item[val] == " ":
                 pass
         x += 1
-            
+    return lv01_grnd_pos
 
-def move(dt):
+def move(dt, lst):
+    gravity = True
+    for val in lst:
+        val_rect = pygame.Rect(val)
+        if val_rect.collidepoint(player_pos):
+            print("tru")
+            #gravity = False
+        
     keys = pygame.key.get_pressed()
     if keys[pygame.K_w]:
         player_pos.y -= 300 * dt
     #this is the gravity variable, I need to replace the condition
     # so that gravity is on when the player is not on the ground,
     # but I have yet to figure out collision.
-    if not keys[pygame.K_s]:
+    if keys[pygame.K_s]:
         player_pos.y += 300 * dt
     if keys[pygame.K_a]:
         player_pos.x -= 300 * dt
@@ -81,6 +99,8 @@ def move(dt):
 
 def main():
     dt = 0 # dt = delta time, a var that will be used for framerate
+    listy = level1(screen)
+    print(listy)
     while running: #game loop
         for event in pygame.event.get(): 
             if event.type == pygame.QUIT:
@@ -92,7 +112,7 @@ def main():
         # sets up the level
         level1(screen)
         # lets the player move using wasd
-        move(dt)     
+        move(dt, listy)     
         
         pygame.display.flip() #updates the whole screen, I think the first tutorial I watched was wrong.
         

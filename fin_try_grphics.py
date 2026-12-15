@@ -15,7 +15,7 @@ breakdown:
 """goal 3: when circle touches goal obj, game says "you win!"
 1. collision
 """
-import graphics
+import graphics, level_map
 
 WW = 1280
 WH = 720
@@ -34,38 +34,79 @@ def draw_circle(win, a, b):
     
     return circle1
     
-def draw_rect(win):
-    #draws a rectangle between points a and b
-    pnt_a = graphics.Point(25,25)
-    pnt_b = graphics.Point(160,90)
-    rec1 = graphics.Rectangle(pnt_a, pnt_b)
-    rec1.setFill(graphics.color_rgb(64, 64, 255))
-    rec1.draw(win)
+def draw_rect():
+    rec1 = graphics.Rectangle(graphics.Point(20,600), graphics.Point(1260,700))
+    rec1.setFill("pink")
+    
+    return rec1
     
 def move(win, obj):
+    #for i in range(60):
     while True:
-        key = win.getKey() #gets the key that is being pressed
+        key = win.checkKey() #gets the key that is being pressed
         # moves circle when the corresponding keys are pressed
-        if key == "Up":
-            obj.move(0, -5)
-        elif key == "Down":
+        centerPoint = obj.getCenter() #gets the position of the circle
+        if  key == "Down":
             obj.move(0, 5)
+        elif key == "Up":
+            obj.move(0, -5)
         elif key == "Right":
             obj.move(5, 0)
+            #print(centerPoint)
         elif key == "Left":
-            obj.move(-5, 0)
-            
-        elif key == "q":
+            obj.move(-5, 0)     
+        elif centerPoint.getX() >= 1260 and centerPoint.getY() >= 560: #need to put wincon here, will break loop when met
             break
+        else:
+            continue
+        #update(30)
+def posit(win):
+    x = 0
+    lv01 = level_map.lv01
+    for item in lv01:
+        # I said range(len(item)) rather than range(25), which is the length
+        # of the list, in case I decide to change it later.
+        for val in range(len(item)):
+            if item[val] == "x":
+                circletarget = draw_circle(win, WW*(x/25), WH*(x/14))
+                circletarget.draw(win)
+                #re = (width*(val)/25, height*(x/14), (width*(val)/25)+50, height*(x/14)+50)
+                #lv01_grnd_pos.append((re))
+                #lv01_grnd_pos.append((width*(val)/25, height*(x/14)))
+#             elif item[val] == "s":
+#                 #screen.blit(objsp, (width*(val)/25, height*(x/14)+25))
+#                 lv01_death_pos.append((width*(val)/25, (height*(x/14))+25))
+#             elif item[val] == "g":
+#                 #screen.blit(objyay, (width*(val)/25, height*(x/14)))
+#                 yay = (val)/25, height*(x/14)
+#             elif item[val] == " ":
+#                 pass
+        x += 1
+def winning():
+    #win_image = Image((WW/2, WH/2), you_win_image.png)
+    pass
 
 def main():
-    win = graphics.GraphWin("Jumpy jump",WW,WH)# RemEMBER AUTOFLUSH IS WEHAT I"M DOING RN #creates the window
+#level setup, needs to be before game loop functions
+    win = graphics.GraphWin("Jumpy jump",WW,WH, autoflush=False) #creates the window
     win.setBackground("lightgreen") # give it a nice bkgrnd color
     
     circle1 = draw_circle(win, a, b)
+
+    win.update()
     # actually draws the circle
     circle1.draw(win)
-    move(win, circle1)
+    #drawing the ground
+    rec1 = draw_rect()
+    rec1.draw(win)
+    posit(win)
+    score = 0
+#game loop functions
+    while True:
+        move(win, circle1)
+        
+    win_image = graphics.Image(graphics.Point(WW/2, WH/2), "you_win_image.png")
+    win_image.draw(win)
     
     
 if __name__ == "__main__":

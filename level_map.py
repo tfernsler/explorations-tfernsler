@@ -9,19 +9,18 @@ the height of the screen, and each containing 25 items
 3. This is approximately how stuff will be drawn
     for key, value in dictionary.items():
         screen.blit(key, value)
-for some reason list treating the items as not distinct
-when they are the same; if x appears more than once, it
-only counts as 1 item
 key = object
 value = dest
 """
-#"" = blank
+
+
+#" " = blank
 #"x" = ground
 #s = spikes (death)
 #"g" = goal
 #"p" =  player
 
-lv01 = [(" ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " "),
+lv01 = [("x", "x", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", "x", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " "),
         (" ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " "),
         (" ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " "),
         (" ", "x", "x", "x", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", "g", "x"),
@@ -52,22 +51,6 @@ lv02 = [(" ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", "
         (" ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ")]
 
 
-# def main():
-#     x = 0
-#     for item in lv01:
-#         for val in range(len(item)):
-#             if item[val] == "x":
-#                 screen.blit(objgr, ((width*(val)/25)-25*x, height*(x/14)))
-#                 #print(f"x", end = "")
-#             elif item[val] == "s":
-#                 screen.blit(objsp, (width*(val)/25, height*(x/14)-20))
-#                 #print(f"s", end = "")
-#             elif item[val] == " ":
-#                 pass
-#                 #print(f" ", end = "")
-#         x += 1
-# if __name__ == "__main__":
-#     main()
 
 
 
